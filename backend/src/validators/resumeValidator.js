@@ -1,5 +1,12 @@
 const { body, param } = require("express-validator");
 
+// Photo : URL http(s) ou image envoyée via /api/uploads/photo
+const isValidPhoto = (value) =>
+  typeof value === "string" &&
+  (/^https?:\/\/\S+$/i.test(value) || /^\/uploads\/photos\/[\w.-]+$/.test(value));
+
+const photoMessage = "Photo invalide : URL http(s) ou image envoyée via l'upload";
+
 const SECTIONS = [
   "education", "experiences", "skills", "projects",
   "certifications", "languages", "interests"
@@ -40,7 +47,13 @@ const sectionRule = param("section")
 const createResumeRules = [
   body("title").trim().notEmpty().withMessage("Le titre est obligatoire"),
   body("personalInfo.fullName").trim().notEmpty().withMessage("Le nom complet est obligatoire"),
-  body("personalInfo.photo").trim().notEmpty().withMessage("La photo de profil est obligatoire"),
+  body("personalInfo.photo")
+    .trim()
+    .notEmpty()
+    .withMessage("La photo de profil est obligatoire")
+    .bail()
+    .custom(isValidPhoto)
+    .withMessage(photoMessage),
   ...SECTIONS.map((s) =>
     body(s).optional().isArray().withMessage(`${s} doit être un tableau`)
   )
@@ -49,7 +62,12 @@ const createResumeRules = [
 const updateResumeRules = [
   body("title").optional().trim().notEmpty().withMessage("Titre invalide"),
   body("template").optional().isString().trim().notEmpty().withMessage("Template invalide"),
-  body("personalInfo").optional().isObject().withMessage("personalInfo doit être un objet")
+  body("personalInfo").optional().isObject().withMessage("personalInfo doit être un objet"),
+  body("personalInfo.photo")
+    .optional()
+    .trim()
+    .custom(isValidPhoto)
+    .withMessage(photoMessage)
 ];
 
 // isCreate = true : ajout (champs obligatoires) ; false : modification

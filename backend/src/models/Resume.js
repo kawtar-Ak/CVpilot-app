@@ -85,6 +85,8 @@ const resumeSchema = new mongoose.Schema(
 
     personalInfo: {
       fullName: { type: String, required: true, trim: true, maxlength: 150 },
+            //jobTitle est ajouter dans l'etape de creation de emplates et pdf
+      jobTitle: { type: String, trim: true, maxlength: 150, default: "" },
       photo: {
         type: String,
         required: [true, "La photo de profil est obligatoire"],

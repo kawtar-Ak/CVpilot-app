@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>{{fullName}}</title>
+<style>
+  @page { size: A4; margin: 10mm; }
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 10pt; color: #222; line-height: 1.4; margin: 0; }
+  .page { display: flex; min-height: 275mm; }
+  .side { width: 68mm; background: #1f5f73; color: #fff; padding: 16px 14px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .main { flex: 1; padding: 16px 18px; }
+  .photo { width: 36mm; height: 36mm; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 12px; border: 3px solid #fff; }
+  .side h1 { font-size: 17pt; margin: 0 0 3px; text-align: center; }
+  .side .job { text-align: center; font-size: 10pt; color: #d6eaf0; margin-bottom: 14px; }
+  .side h3 { font-size: 9.5pt; letter-spacing: 2px; text-transform: uppercase; margin: 14px 0 5px; padding-bottom: 3px; border-bottom: 1px solid #7fb3c2; }
+  .side p, .side li { font-size: 9pt; margin: 0 0 3px; word-break: break-word; }
+  .side ul { margin: 0; padding-left: 14px; }
+  h2 { font-size: 11.5pt; letter-spacing: 2px; text-transform: uppercase; color: #1f5f73; border-bottom: 1.5px solid #1f5f73; padding-bottom: 3px; margin: 0 0 8px; }
+  .block { margin-bottom: 16px; }
+  .item { margin-bottom: 9px; page-break-inside: avoid; }
+  .row { display: flex; justify-content: space-between; font-weight: bold; }
+  .sub { color: #1f5f73; }
+  .period { font-weight: normal; color: #555; font-size: 9pt; }
+  ul.list { margin: 3px 0 0 18px; padding: 0; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="side">
+    {{#if photo}}<img class="photo" src="{{photo}}" alt="">{{/if}}
+    <h1>{{fullName}}</h1>
+    {{#if jobTitle}}<div class="job">{{jobTitle}}</div>{{/if}}
+
+    {{#if contacts.length}}<h3>Contact</h3>
+    {{#each contacts}}<p>{{this}}</p>{{/each}}{{/if}}
+
+    {{#if technicalSkills.length}}<h3>Compétences</h3>
+    <ul>{{#each technicalSkills}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+
+    {{#if softSkills.length}}<h3>Savoir-être</h3>
+    <ul>{{#each softSkills}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+
+    {{#if languages.length}}<h3>Langues</h3>
+    {{#each languages}}<p>{{name}} — {{level}}</p>{{/each}}{{/if}}
+
+    {{#if interests.length}}<h3>Centres d'intérêt</h3>
+    <ul>{{#each interests}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+  </div>
+
+  <div class="main">
+    {{#if summary}}<div class="block"><h2>Profil</h2><p>{{summary}}</p></div>{{/if}}
+
+    {{#if experiences.length}}<div class="block"><h2>Expérience</h2>
+    {{#each experiences}}<div class="item">
+      <div class="row"><span>{{position}}</span><span class="period">{{period}}</span></div>
+      <div class="sub">{{company}}{{#if location}} — {{location}}{{/if}}</div>
+      {{#if lines.length}}<ul class="list">{{#each lines}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+    </div>{{/each}}</div>{{/if}}
+
+    {{#if education.length}}<div class="block"><h2>Formation</h2>
+    {{#each education}}<div class="item">
+      <div class="row"><span>{{degree}}</span><span class="period">{{period}}</span></div>
+      <div class="sub">{{school}}{{#if fieldOfStudy}} — {{fieldOfStudy}}{{/if}}</div>
+      {{#if lines.length}}<ul class="list">{{#each lines}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+    </div>{{/each}}</div>{{/if}}
+
+    {{#if projects.length}}<div class="block"><h2>Projets</h2>
+    {{#each projects}}<div class="item">
+      <div class="row"><span>{{name}}</span></div>
+      {{#if technologies}}<div class="sub">{{technologies}}</div>{{/if}}
+      {{#if lines.length}}<ul class="list">{{#each lines}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+    </div>{{/each}}</div>{{/if}}
+
+    {{#if certifications.length}}<div class="block"><h2>Certifications</h2>
+    <ul class="list">{{#each certifications}}<li>{{name}}{{#if issuer}} — {{issuer}}{{/if}}{{#if date}} ({{date}}){{/if}}</li>{{/each}}</ul></div>{{/if}}
+  </div>
+</div>
+</body>
+</html>

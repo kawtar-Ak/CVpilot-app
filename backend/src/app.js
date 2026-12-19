@@ -6,7 +6,7 @@ const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
 const resumeRoutes = require("./routes/resumeRoutes");
 const uploadRoutes = require("./routes/uploadRoutes");
-
+const templateRoutes = require("./routes/templateRoutes");
 const app = express();
 
 app.use(express.json({ limit: "100kb" }));
@@ -24,7 +24,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/resumes", resumeRoutes);
 app.use("/api/uploads", uploadRoutes);
-
+app.use("/api/templates", templateRoutes);
 // Route introuvable
 app.use((req, res) => {
   res.status(404).json({ success: false, message: "Route introuvable" });

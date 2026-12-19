@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>{{fullName}}</title>
+<style>
+  @page { size: A4; margin: 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; color: #111; line-height: 1.4; margin: 0; }
+  .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  h1 { font-size: 22pt; margin: 0; }
+  .job { font-size: 12pt; color: #333; margin-top: 2px; }
+  .contact { font-size: 9.5pt; color: #333; margin-top: 4px; }
+  .photo { width: 28mm; height: 34mm; object-fit: cover; }
+  h2 { font-size: 11pt; letter-spacing: 2px; text-transform: uppercase; border-bottom: 1px solid #111; padding-bottom: 2px; margin: 16px 0 8px; }
+  .item { margin-bottom: 9px; page-break-inside: avoid; }
+  .row { display: flex; justify-content: space-between; font-weight: bold; }
+  .sub { color: #333; }
+  ul { margin: 3px 0 0 18px; padding: 0; }
+  li { margin-bottom: 1px; }
+</style>
+</head>
+<body>
+  <div class="head">
+    <div>
+      <h1>{{fullName}}</h1>
+      {{#if jobTitle}}<div class="job">{{jobTitle}}</div>{{/if}}
+      <div class="contact">{{#each contacts}}{{this}}{{#unless @last}} | {{/unless}}{{/each}}</div>
+    </div>
+    {{#if photo}}<img class="photo" src="{{photo}}" alt="">{{/if}}
+  </div>
+
+  {{#if summary}}<h2>Profil</h2><p>{{summary}}</p>{{/if}}
+
+  {{#if experiences.length}}<h2>Expérience professionnelle</h2>
+  {{#each experiences}}<div class="item">
+    <div class="row"><span>{{position}} — {{company}}</span><span>{{period}}</span></div>
+    {{#if location}}<div class="sub">{{location}}</div>{{/if}}
+    {{#if lines.length}}<ul>{{#each lines}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+  </div>{{/each}}{{/if}}
+
+  {{#if education.length}}<h2>Formation</h2>
+  {{#each education}}<div class="item">
+    <div class="row"><span>{{degree}}{{#if fieldOfStudy}} — {{fieldOfStudy}}{{/if}}</span><span>{{period}}</span></div>
+    <div class="sub">{{school}}</div>
+    {{#if lines.length}}<ul>{{#each lines}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+  </div>{{/each}}{{/if}}
+
+  {{#if technicalSkills.length}}<h2>Compétences</h2>
+  <p><strong>Techniques :</strong> {{#each technicalSkills}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+  {{#if softSkills.length}}<p><strong>Personnelles :</strong> {{#each softSkills}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>{{/if}}
+  {{else}}{{#if softSkills.length}}<h2>Compétences</h2><p>{{#each softSkills}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>{{/if}}{{/if}}
+
+  {{#if projects.length}}<h2>Projets</h2>
+  {{#each projects}}<div class="item">
+    <div class="row"><span>{{name}}</span></div>
+    {{#if technologies}}<div class="sub">{{technologies}}</div>{{/if}}
+    {{#if lines.length}}<ul>{{#each lines}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+  </div>{{/each}}{{/if}}
+
+  {{#if certifications.length}}<h2>Certifications</h2>
+  <ul>{{#each certifications}}<li>{{name}}{{#if issuer}} — {{issuer}}{{/if}}{{#if date}} ({{date}}){{/if}}</li>{{/each}}</ul>{{/if}}
+
+  {{#if languages.length}}<h2>Langues</h2>
+  <ul>{{#each languages}}<li>{{name}} — {{level}}</li>{{/each}}</ul>{{/if}}
+
+  {{#if interests.length}}<h2>Centres d'intérêt</h2>
+  <p>{{#each interests}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>{{/if}}
+</body>
+</html>

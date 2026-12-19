@@ -1,9 +1,10 @@
 const Resume = require("../models/Resume");
+const Template = require("../models/Template");
 const { SECTIONS, ALLOWED } = require("../validators/resumeValidator");
 
 const CREATE_FIELDS = ["title", "template", "personalInfo", ...SECTIONS];
 const PERSONAL_FIELDS = [
-  "fullName", "photo", "email", "phone", "address",
+  "fullName", "jobTitle", "photo", "email", "phone", "address",
   "linkedin", "github", "website", "summary"
 ];
 
@@ -24,10 +25,21 @@ const checkSection = (section) => {
   if (!SECTIONS.includes(section)) throw httpError("Section invalide", 400);
 };
 
+// Le template doit exister et être actif
+const assertTemplate = async (slug) => {
+  if (typeof slug !== "string") throw httpError("Template invalide", 400);
+  const found = await Template.findOne({ slug: slug.trim().toLowerCase(), active: true });
+  if (!found) throw httpError("Template introuvable ou inactif", 400);
+  return found.slug;
+};
+
 // ---------- CV ----------
 
-const createResume = async (userId, data) =>
-  Resume.create({ ...pick(data, CREATE_FIELDS), user: userId });
+const createResume = async (userId, data) => {
+  const fields = pick(data, CREATE_FIELDS);
+  if (fields.template !== undefined) fields.template = await assertTemplate(fields.template);
+  return Resume.create({ ...fields, user: userId });
+};
 
 const getMyResumes = async (userId) =>
   Resume.find({ user: userId })
@@ -45,7 +57,7 @@ const updateResume = async (userId, resumeId, data) => {
   const resume = await getResumeById(userId, resumeId);
 
   if (data.title !== undefined) resume.title = data.title;
-  if (data.template !== undefined) resume.template = data.template;
+  if (data.template !== undefined) resume.template = await assertTemplate(data.template);
 
   if (data.personalInfo) {
     PERSONAL_FIELDS.forEach((key) => {
@@ -106,7 +118,6 @@ const duplicateResume = async (userId, resumeId) => {
   const original = await getResumeById(userId, resumeId);
   const data = original.toObject();
 
-  // Nouvel identifiant pour le CV et pour chaque élément
   const copy = {
     user: userId,
     title: `${original.title.slice(0, 110)} (copie)`,
