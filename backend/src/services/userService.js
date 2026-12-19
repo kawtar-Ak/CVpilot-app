@@ -1,5 +1,6 @@
 const bcrypt = require("bcryptjs");
 const User = require("../models/User");
+const Resume = require("../models/Resume");
 
 const notFound = () => {
   const error = new Error("Utilisateur introuvable");
@@ -69,6 +70,8 @@ const deleteUserAccount = async (userId, password) => {
     throw error;
   }
 
+  // Cascade : on supprime d'abord les CV du compte, puis le compte
+  await Resume.deleteMany({ user: userId });
   await User.findByIdAndDelete(userId);
 };
 
